@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SS Ruwa | Reliable Water Tanker Delivery in Gombe</title>
+  <meta name="description" content="SS Ruwa water delivery marketplace by Sangisang Services, connects homes and businesses with reliable water suppliers for convenient, scheduled and on-demand water delivery.">
+  <meta name="keywords" content="water delivery Gombe, water tanker booking Gombe, buy water Gombe, water suppliers Gombe, tanker drivers Gombe, water delivery Nigeria, SS Ruwa">
+  <meta name="author" content="Sangisang Services">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/a.jpg') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SS Ruwa | Water Delivered When You Need It">
+  <meta property="og:description" content="Order water from trusted suppliers in Gombe. Choose convenient on-demand or scheduled delivery with SS Ruwa.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SS Ruwa | Water Delivery in Gombe">
+  <meta name="twitter:description" content="Your convenient connection to water suppliers and tanker delivery services in Gombe.">
+
+  <meta property="og:image" content="https://sucre2020.github.io/">
+  <meta property="og:url" content="https://sucre2020.github.io/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/small.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index.index') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='images/maternixlogo.jpeg') }}" alt="Maternix web application logo" width="60" height="60">
+        <span>maternix</span>
+      </a>
+      <button class="mobile-menu-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open main menu"></button>
+      <nav id="primary-navigation" class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="{{url_for('support.support')}}">Talk to a Nurse-Midwife</a>
+        <a class="nav-link" href="{{url_for('plans.plans')}}">Plans</a>
+        <a class="nav-link" href="{{url_for('faqs.faqs')}}">FAQs</a>
+        <a class="nav-link" href="{{url_for('blog.blog')}}">Blogs & Guides</a>
+      </nav>
+      <a class="btn btn-primary" href="{{url_for('plans.plans')}}">Start Your Journey</a>
+    </div>
+  </header>
+
+  <main>
+   {% block content %}{% endblock %}
+   
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p> Maternix By Sangisang Services | All rights reserved</p>
+    </div>
+  </footer>
+{% block scripts %}
+<script src="{{ url_for('static', filename='scripts/resources.json') }}"></script>
+<script src="{{ url_for('static', filename='scripts/main.js') }}"></script>
+  <!-- <script src="scripts/main.js"></script> -->
+  {% endblock %}
+</body>
+</html>
