@@ -1,0 +1,33 @@
+{% extends "layout.html" %} My Orders Page
+{% block title %}My Orders - SS Ruwa Water Delivery{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">My Orders</h2>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-3">Your Recent Orders</h5>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example order rows; in a real application, these would be dynamically generated -->
+                    <tr>
+                        <td>#12345</td>
+                        <td>2024-06-01</td>
+                        <td><span class="badge bg-success">Delivered</span></td>
+                        <td>$150.00</td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View</a> 
+                        </td>
+                    </tr>       
+            
+
+                    {% endblock %}

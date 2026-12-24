@@ -1,11 +1,170 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Water Project</h1>
-</body>
-</html>
+{% extends "layout.html" %}
+
+{% block title %}Home - SS Ruwa Water Delivery{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-md-8">
+            <h1 class="display-5 fw-bold text-primary">
+                Fresh Water, Delivered.
+            </h1>
+            <p class="lead text-muted mb-4">
+                Connect with verified water suppliers in Gombe. 
+                Order immediate or scheduled tanker deliveries with transparent pricing.
+            </p>
+        </div>
+        <div class="col-md-4 text-center mt-4 mt-md-0">
+            <!-- Simple visual placeholder or icon -->
+            <i class="bi bi-truck text-primary" style="font-size: 8rem; opacity: 0.2;"></i>
+        </div>
+    </div>
+
+    <!-- Quick Booking/Filter Section -->
+    <div class="card shadow-sm mb-5 border-0">
+        <div class="card-body p-4">
+            <h5 class="card-title mb-3">Find Water in Your Area</h5>
+            <form class="row g-3" action="{{ url_for('index.index') }}" method="GET">
+                <div class="col-md-4">
+                    <label for="service_area" class="form-label">Neighbourhood</label>
+                    <select class="form-select" id="service_area" name="area">
+                        <option value="" selected>Select your area...</option>
+                        <!-- These would be populated from service_areas table -->
+                        <option value="tumfure">Tumfure</option>
+                        <option value="labour">Labour Quarters</option>
+                        <option value=" investment"> Investment Quarters</option>
+                        <option value="jekadafari">Jekadafari</option>
+                        <option value="kasuwarGwari">Kasuwar Gwari</option>
+                        <option value="NTA">NTA Area</option>
+                        <option value="wuro">Wuro Bobbo</option>
+                        <option value="arawa">Arawa</option>
+                        <option value="kagarawal">Kagarawal</option>
+                        <option value="riyal">Riyal Quarters</option>
+                        <option value="bomala">Bomala</option>
+                        <option value="nayiNawa">Nayi Nawa</option>
+                        <option value="tudunWada">Tudun Wada</option>
+                        <option value="bolariwest">Bolari West</option>
+                        <option value="bolariEast">Bolari East</option>
+                        <option value="pantami">Pantami</option>
+                        <option value="herwagana">Herwagana</option>
+                        <option value="kumbiya-Kumbiya">Kumbiya-Kumbiya</option>
+                        <option value="UnguwaUku"> Unguwa Uku</option>
+                        <option value="Nasarawo">Nasarawo</option>
+                        <option value="jekadafari">Jekadafari</option>
+                        <option value="GRA">GRA</option>
+                        <option value="newGRA">New GRA</option>
+                        <option value="fedLowCost">Federal Low Cost</option>
+                        <option value="bubaShongo">Buba Shongo</option>
+                        <option value="ShongoHousingEstate">Shongo Housing Estate</option>
+                        <option value="OrjiEstate">Orji Estate</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                <label for="delivery_location" class="form-label">
+                    Delivery address or landmark
+                </label>
+
+                <textarea
+                    class="form-control"
+                        id="delivery_location"
+                        name="delivery_location"
+                        rows="3"
+                        placeholder="Enter your area, street, nearby landmark, or directions..."
+                        required
+                    ></textarea>
+
+                    <div class="form-text">
+                        Help our tanker driver find you easily. Include a nearby
+                        landmark or recognizable location.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="delivery_directions" class="form-label">
+                        Additional directions (optional)
+                    </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="delivery_directions"
+                    name="delivery_directions"
+                    placeholder="e.g. Opposite the filling station, blue gate"
+                >
+                </div>
+
+                <div class="col-md-3">
+                    <label for="capacity" class="form-label">Your Overhead Tank Size</label>
+                    <select class="form-select" id="capacity" name="capacity">
+                        <option value="" selected>Any Size</option>
+                        <option value="small">500 Litres = #2000</option>
+                        <option value="medium">1,000 Litres = #3000</option>
+                        <option value="medium">1,500 Litres = #3500</option>
+                        <option value="large">2,000 Litres = #4000</option>
+                         <option value="large">3,000 Litres = #5000</option>
+                         <option value="large">4,000 Litres = #5000</option>
+                    </select>
+                </div>
+                <div class="col-md-3"><label for="numberoftanks" class="form-label">Number of tanks</label><select class="form-select" id="tankquantity" name="quantity" required>
+                     <option value="1" selected>1 Tank</option>
+                     <option value="2">2 Tanks</option>
+                     <option value="3">3 Tanks</option>
+                     <option value="4">4 Tanks</option> 
+                     <option value="5">5 Tanks</option>
+                     <option value="6">6 Tanks</option>
+                     <option value="7">7 Tanks</option>
+                     <option value="8">8 Tanks</option>
+                     <option value="9">9 Tanks</option>
+                     <option value="10">10 Tanks</option>
+                </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="booking_type" class="form-label">Delivery Type</label>
+                    <select class="form-select" id="booking_type" name="type">
+                        <option value="immediate">Immediate</option>
+                        <option value="scheduled">Scheduled</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-cart"></i> Order Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+   
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="mt-5 pt-4 border-top">
+        <h2 class="h4 fw-bold text-center mb-4">How It Works</h2>
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <i class="bi bi-search-step" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                    <h5 class="mt-2">1. Make a Request</h5>
+                    <p class="text-muted small">Enter your location, landmark closest to you, tank size or water quantity needs and view available prices.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <i class="bi bi-credit-card" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                    <h5 class="mt-2">2. Pay Securely</h5>
+                    <p class="text-muted small">Make payment.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <i class="bi bi-truck" style="font-size: 2.5rem; color: #0d6efd;"></i>
+                    <h5 class="mt-2">3. Get Delivered</h5>
+                    <p class="text-muted small">Track your driver in real-time. Confirm receipt when the water arrives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
